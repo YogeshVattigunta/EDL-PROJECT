@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Detect Emotion</title>
+
+  <!-- FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- MODEL VIEWER -->
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+
+  <!-- CSS & JS -->
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/detect.js"></script>
+
+  <style>
+    body.detect-body {
+      background: #b7d4f5;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    .detect-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 40px 60px;
+    }
+
+    .detect-mascot {
+      width: 480px;
+      height: 600px;
+    }
+
+    .detect-center {
+      text-align: center;
+      max-width: 700px;
+    }
+
+    h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      color: #03223d;
+      margin-bottom: 10px;
+    }
+
+    .subtext {
+      font-size: 1.6rem;
+      color: #244f6d;
+      margin-bottom: 25px;
+    }
+
+    #video {
+      width: 620px;
+      height: 430px;
+      background: white;
+      border-radius: 22px;
+      box-shadow: 0px 12px 25px rgba(0,0,0,0.25);
+      margin-bottom: 25px;
+    }
+
+    #emotion-output {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #03223d;
+      margin-bottom: 30px;
+    }
+
+    /* UIVERSE BUTTON (same as index.html) */
+    button.uiverse {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 450px;
+      padding: 1.1em;
+      background-color: #fff59d;
+      cursor: pointer;
+      box-shadow: 4px 6px 0px black;
+      border: 4px solid black;
+      border-radius: 15px;
+      position: relative;
+      overflow: hidden;
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0 auto;
+      transition: 200ms ease;
+    }
+
+    .staticText {
+      position: absolute;
+      left: 30px;
+      z-index: 200;
+      color: #03223d;
+      transition: opacity 200ms;
+    }
+
+    .bgContainer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #d9e7fb;
+      font-size: 2rem;
+      transform: translateX(-100%);
+      opacity: 0;
+      transition: 300ms ease;
+      z-index: 100;
+    }
+
+    button.uiverse:hover .bgContainer {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    button.uiverse:hover .staticText {
+      opacity: 0;
+    }
+  </style>
+</head>
+
+<body class="detect-body">
+
+  <div class="detect-container">
+
+    <!-- LEFT MASCOT (ROTATED TOWARDS CENTER) -->
+    <model-viewer src="static\smiling_friends_-_charlie.glb"
+      autoplay disable-zoom
+      class="detect-mascot"
+      rotation="0deg 160deg 0deg">
+    </model-viewer>
+
+    <!-- CENTER CONTENT -->
+    <div class="detect-center">
+        <h1>Show me your smile </h1>
+        <p class="subtext">Our AI will detect your emotion instantly.</p>
+
+        <!-- WEBCAM -->
+        <video id="video" autoplay playsinline></video>
+
+        <!-- EMOTION TEXT -->
+        <h2 id="emotion-output">Your emotion will appear here…</h2>
+
+        <!-- MATCHING BUTTON -->
+        <button class="uiverse" onclick="captureImage()">
+            <span class="staticText">Smile!</span>
+            <div class="bgContainer"><span>Capture Now!</span></div>
+        </button>
+    </div>
+
+    <!-- RIGHT MASCOT (ROTATED TOWARDS CENTER) -->
+    <model-viewer src="static\smiling_friends_-_dj_spit.glb"
+      autoplay disable-zoom
+      class="detect-mascot"
+      rotation="0deg -160deg 0deg">
+    </model-viewer>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emotion Detector</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #b7d4f5;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 80px;
+      box-sizing: border-box;
+      margin-top: 40px;
+    }
+
+    model-viewer {
+      width: 420px;
+      height: 550px;
+    }
+
+    .center {
+      text-align: center;
+      max-width: 650px;
+    }
+
+    h1 {
+      font-size: 4.6rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #03223d;
+      margin: 0;
+    }
+
+    p.subtext {
+      font-size: 1.55rem;
+      color: #244f6d;
+      margin-top: 15px;
+    }
+
+    /* UIVERSE BUTTON STYLE */
+    button.uiverse {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 420px;
+      padding: 1em;
+      background-color: #fff59d;
+      cursor: pointer;
+      box-shadow: 4px 6px 0px black;
+      border: 4px solid black;
+      border-radius: 15px;
+      position: relative;
+      overflow: hidden;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-top: 25px;
+    }
+
+    .staticText {
+      position: absolute;
+      left: 30px;
+      z-index: 200;
+      font-size: 2rem;
+      color: #03223d;
+      transition: opacity 200ms;
+    }
+
+    .bgContainer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #d9e7fb;
+      font-size: 2rem;
+      font-weight: 700;
+      transform: translateX(-100%);
+      opacity: 0;
+      transition: 300ms ease;
+      z-index: 100;
+    }
+
+    button.uiverse:hover .bgContainer {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    button.uiverse:hover .staticText {
+      opacity: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- LEFT MASCOT -->
+    <model-viewer src="static\smiling_friends_-_charlie.glb" autoplay disable-zoom rotation="0deg 200deg 0deg"></model-viewer>
+
+    <!-- CENTER CONTENT -->
+    <div class="center">
+      <h1>Ready to see your happy face?<br>We’ll capture that smile!</h1>
+      <p class="subtext">Our advanced AI detects emotions in real-time from your camera.</p>
+
+      <button class="uiverse" onclick="window.location.href='/detect'">
+        <span class="staticText">Smile!</span>
+        <div class="bgContainer"><span>Start Detecting Emotions</span></div>
+      </button>
+    </div>
+
+    <!-- RIGHT MASCOT -->
+    <model-viewer src="static\smiling_friends_-_dj_spit.glb" autoplay disable-zoom rotation="0deg -20deg 0deg"></model-viewer>
+
+  </div>
+
+</body>
+</html>
