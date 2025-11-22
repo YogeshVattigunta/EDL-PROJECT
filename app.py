@@ -8,7 +8,7 @@ import json
 app = Flask(__name__)
 
 GEMINI_MODEL = "gemini-2.5-flash-preview-09-2025"
-API_KEY = "AIzaSyBW-WFNfGORwtPIUWMlPyRESqg81dfwS2A"
+API_KEY = "API KEY"
 API_URL = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent?key={API_KEY}"
 
 def base64_to_cv(img_base64):
@@ -64,3 +64,4 @@ def detect_emotion():
 
 if __name__ == "__main__":
     app.run(debug=True)
+
